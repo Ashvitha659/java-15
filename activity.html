@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Activity Page</title>
+    </head>
+    <body>
+        <h3>Add to Your List</h3>
+        <form id="myform">
+            <input type="text" id="myInput" type="text">
+            <button> Add </button>
+        </form>
+
+        <h3>To Do List</h3>
+        <ul id="myItems">
+            <script>
+                var myForm = document.getElementById("myform");
+            var myInput = document.getElementById("myInput");
+            var myItems = document.getElementById("myItems");
+
+            myForm.addEventListener("submit", function(event) {
+                event.preventDefault()
+                createItem(myInput.value)
+            })
+
+            function createItem(inputItems) {
+                var items = `<li>${inputItems}
+                    <button onclick= "deleteElement(this)">Delete</button> </li>`;
+                myItems.insertAdjacentHTML("beforeend", items)
+                myInput.value = ""
+                myInput.focus()
+            }
+
+            function deleteElement(element) {
+                element.parentElement.remove()
+            }
+            </script>
+        </ul>
+    </body>
+</html>
